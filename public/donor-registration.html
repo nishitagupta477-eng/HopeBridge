@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <title>DONOR</title>
+</head>
+<script>
+  $(document).ready(function () {
+$("#Demailid").val(localStorage.getItem("activeuser")).prop("readonly",true)
+    $("#pin").blur(function () {
+      let obj = {
+        method: "get",
+        url: "https://api.postalpincode.in/pincode/" + $("#pin").val(),
+      }
+      $.ajax(obj).then(function (response) {
+        $("#inputCity").val(response[0].PostOffice[0].District);
+       }).fail(function (err) {
+        alert(JSON.stringify(err.responseText));
+      })
+    })
+
+    $("#register").click(function () {
+      let obj = {
+        method: "post",
+        url: "/register_donor",
+        data: {
+          emaildonor: $("#Demailid").val(),
+          namedonor: $("#Dname").val(),
+          adhaardonor: $("#adhaar").val(),
+          pindonor: $("#pin").val(),
+          citydonor: $("#inputCity").val(),
+          districtdonor: $("#inputDistrict").val(),
+          addressdonor: $("#Daddress").val(),
+          contactdonor: $("#Dcontact").val(),
+          fromtimedonor: $("#fromtime").val(),
+          totimedonor: $("#totime").val(),
+        }
+      }        // create table DONORregistration(emailid varchar(20) primary key, name varchar(20),adhaar int,pincode int,region varchar(30),district varchar(30),address varchar(200),contact int, fromtime varchar(10),totime varchar(10));
+      $.ajax(obj).then(function (response) {
+        alert(response);
+      }).fail(function (err) {
+                    alert(JSON.stringify(err.responseText))
+      })
+    })
+
+$("#update").click(function () {
+      let obj = {
+        method: "post",
+        url: "/update_donor",
+        data: {
+           namedonor: $("#Dname").val(),
+          adhaardonor: $("#adhaar").val(),
+          pindonor: $("#pin").val(),
+          citydonor: $("#inputCity").val(),
+           addressdonor: $("#Daddress").val(),
+          contactdonor: $("#Dcontact").val(),
+          fromtimedonor: $("#fromtime").val(),
+          totimedonor: $("#totime").val(),
+        }
+      }        // create table DONORregistration(emailid varchar(20) primary key, name varchar(20),adhaar int,pincode int,region varchar(30),district varchar(30),address varchar(200),contact int, fromtime varchar(10),totime varchar(10));
+      $.ajax(obj).then(function (response) {
+        alert(response);
+      }).fail(function (err) {
+                    alert(JSON.stringify(err.responseText))
+      })
+    })
+
+ $("#Dfetch").click(function () { //using ajax to send data to server and save it in table
+      let obj = {
+        method: "post",
+        url: "/fetch-Record-donor",
+        data: {
+          emaildonor: $("#Demailid").val(),
+        }
+      }
+      $.ajax(obj).then(function (response) {
+
+        if (response == "invalid id") {
+          alert("invalid emailid");
+          return;
+        }
+
+        $("#Dname").val(response.name);
+        $("#adhaar").val(response.adhaar);
+        $("#pin").val(response.pincode);
+        $("#inputCity").val(response.city);
+         $("#Daddress").val(response.address);
+        $("#Dcontact").val(response.contact);
+        $("#fromtime").val(response.fromtime);
+        $("#totime").val(response.totime);
+      }).fail(function (err) {
+        alert(JSON.stringify(err.responseText));
+      })
+    })
+  })
+</script>
+
+<body>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-8  bg-warning  offset-md-2">
+        <center>
+          DONOR's Registeration Form</center>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-8 border border-success offset-md-2">
+        <form>
+          <div class="row">
+            <div class="col-md-10">
+              <label for="Demailid" class="form-label">Email</label>
+              <input type="email" class="form-control" name="emailid" id="Demailid">
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+              <input type="button" id="Dfetch" class="form-control btn btn-warning" value="Fetch">
+            </div>
+          </div>
+
+
+          <div class="row">
+            <div class="col-md-6">
+              <label for="Dname" class="form-label">Name</label>
+              <input type="text" class="form-control" id="Dname" name="Dname">
+              <div class="form-field"> </div>
+            </div>
+
+
+            <div class="col-md-6">
+              <label for="adhaar" class="form-label">Adhaar Card No.</label>
+              <input type="text" class="form-control" name="adhaar" id="adhaar">
+              <div class="form-field"></div>
+            </div>
+          </div>
+
+
+          <div class="row">
+            <div class="col-md-6">
+              <label for="pin" class="form-label">PINCODE</label>
+              <input type="text" class="form-control" name="pin" id="pin">
+              <div class="form-field"></div>
+            </div>
+            <div class="col-md-6">
+              <label for="inputCity" class="form-label">City</label>
+              <input type="text" class="form-control" id="inputCity" name="inputCity" disabled>
+            </div>
+             
+          </div>
+          <div class="row">
+            <label for="Daddress" class="form-label"> Exact Address</label>
+            <input type="text" class="form-control" id="Daddress" name="Daddress" placeholder="1234 Main St">
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <label for="Dcontact" class="form-label">Contact Number</label>
+              <input type="tel" class="form-control" id="Dcontact" name="Dcontact">
+              <div class="form-field"> </div>
+            </div>
+
+
+
+            <div class="col-md-3" >
+              <label for="fromtime" class="form-label">
+                Contact Me From
+              </label>
+              <select class="form-select" id="fromtime" name="fromtime">
+                <option value="">Select start time</option>
+                <option>9:00 AM</option>
+                <option>10:00 AM</option>
+                <option>11:00 AM</option>
+                <option>12:00 PM</option>
+                <option>1:00 PM</option>
+                <option>2:00 PM</option>
+                <option>3:00 PM</option>
+                <option>4:00 PM</option>
+                <option>5:00 PM</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label for="totime" class="form-label">
+                Contact Me Until
+              </label>
+              <select class="form-select" id="totime" name="totime">
+                <option value="">Select end time</option>
+                <option>10:00 AM</option>
+                <option>11:00 AM</option>
+                <option>12:00 PM</option>
+                <option>1:00 PM</option>
+                <option>2:00 PM</option>
+                <option>3:00 PM</option>
+                <option>4:00 PM</option>
+                <option>5:00 PM</option>
+                <option>6:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-3">
+            <button type="button" class="btn btn-warning" id="register">Register</button>
+            <button type="button" class="btn btn-warning" id="update">Update</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>

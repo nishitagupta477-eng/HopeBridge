@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <title>HOME PAGE</title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+</head>
+<script>
+    $(document).ready(function () {
+
+        $("#btnsignup").click(function () { //using ajax to send data to server and save it in table
+
+            let obj = {
+                method: "post",
+                url: "/do-signup",
+                data: {
+                    emailAJAX: $("#txtEmail").val(),
+                    passAJAX: $("#txtPwd").val(),
+                    userAJAX: $("#ComboUser").val()
+                }
+            }
+            $.ajax(obj).then(function (response) {
+                alert(response);
+            }).fail(function (err) {
+                alert(JSON.stringify(err.responseText))
+            })
+        })
+
+        $("#btnlogin").click(function () {
+
+            let obj = {
+                method: "post",
+                url: "/login",
+                data: {
+                    emailAJAX: $("#loginEmail").val(),
+                    passAJAX: $("#loginPwd").val(),
+                }
+            }
+            $.ajax(obj).then(function (response) {
+                localStorage.setItem("activeuser",$("#loginEmail").val())
+                if(response=="Invalid emailid or password")
+                  alert(response);
+                 if(response == "NEEDY")
+                location.href="/needy"
+             if(response == "DONOR")
+                location.href="/donor"
+             if(response == "NGO")
+                location.href="/ngo"
+
+            }).fail(function (err) {
+                alert(JSON.stringify(err.responseText))
+            })
+        })
+
+
+
+    })
+</script>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <nav class="navbar navbar-light bg-light">
+                <div class="container-fluid">
+                    <span class="navbar-brand">
+                        <img src="pics/HopeBridge Heart and Helping Hands Logo.png" alt="logo" width="50" height="50"
+                            class="d-inline-block align-text-top">
+                        <img src="pics/Screenshot 2026-11-02 191431.png" alt="title" width="120" height="50"
+                            class="d-inline-block align-text-top">
+
+                    </span>
+                </div>
+            </nav>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#SignModal">
+                        sign up</button>
+
+                    <div class="modal fade" id="SignModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+                        aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="exampleModalLabel">SignUp here</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form>
+                                        <div class="mb-3">
+                                            <label for="txtEmail" class="form-label">Email address</label>
+                                            <input type="email" class="form-control" id="txtEmail">
+                                            <div id="emailHelp" class="form-text"> </div>
+                                        </div>
+
+
+                                        <div class="mb-3">
+                                            <label for="txtPwd" class="form-label">Password</label>
+                                            <input type="password" class="form-control" id="txtPwd">
+                                        </div>
+
+
+                                        <div class="mb-3">
+                                            <label for="ComboUser" class="form-label">User Type</label>
+                                            <select class="form-control" id="ComboUser">
+                                                <option value="none">Select</option>
+                                                <option value="NEEDY">NEEDY</option>
+                                                <option value="DONOR">DONOR</option>
+                                                <option value="NGO">NGO</option>
+                                            </select>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-primary" id="btnsignup">SIGNUP</button>
+                                        </div>
+                                    </form>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+            </div>
+        </div>
+
+
+        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#LoginModal">
+            Login
+        </button>
+
+        <!-- Modal -->
+        <div class="modal fade" id="LoginModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Login Here</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form>
+                            <div class="mb-3">
+                                <label for="exampleInputEmail1" class="form-label">Email address</label>
+                                <input type="email" class="form-control" id="loginEmail">
+                                <div id="emailHelp" class="form-text"> </div>
+                            </div>
+
+
+                            <div class="mb-3">
+                                <label for="exampleInputPassword1" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="loginPwd">
+                            </div>
+
+
+
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-primary" data-bs-dismiss="modal"
+                                    id="btnlogin">Login</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </ul>
+
+        </div>
+        </div>
+    </nav>
+    <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active" data-bs-interval="10000">
+                <img src="pics/hb1.png" class="d-block w-100" height="250px" alt="...">
+            </div>
+            <div class="carousel-item" data-bs-interval="2000">
+                <img src="pics/hb2.png" class="d-block w-100" height="250px" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="pics/hb3.png" class="d-block w-100" height="250px" alt="...">
+            </div>
+            <div class="carousel-item">
+                <img src="pics/hb4.png" class="d-block w-100" height="250px" alt="...">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval"
+            data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleInterval"
+            data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+    <div class="bg-light">
+        <h2>
+            <p class="text-center text-primary">Our Services</p>
+        </h2>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card" style="width: 18rem;">
+                    <img src="pics/ngo-logo.png" class="w-25 mx-auto d-block mt-3" alt="NGO">
+                    <div class="card-body">
+                        <h5 class="text-center">NGO</h5>
+                        <p class="card-text text-center">Register your organization and connect with people.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card" style="width: 18rem;">
+                    <img src="pics/needy-logo.png" class="w-25 mx-auto d-block mt-3" alt="needy">
+                    <div class="card-body">
+                        <h5 class="text-center">Needy</h5>
+                        <p class="card-text text-center">Find and request essential medicines and medical equipment.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card" style="width: 18rem;">
+                    <img src="pics/donor-logo.png" class="w-25 mx-auto d-block mt-3" alt="donor">
+                    <div class="card-body">
+                        <h5 class="text-center">Donor</h5>
+                        <p class="card-text text-center">Donate medical supplies and make a difference in someone's
+                            life.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card" style="width: 18rem;">
+                    <img src="pics/eq-logo.png" class="w-25 mx-auto d-block mt-3" alt="equipment">
+                    <div class="card-body">
+                        <h5 class="text-center">Equipments</h5>
+                        <p class="card-text text-center">Share or request essential healthcare equipment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="bg-light">
+        <h2>
+            <p class="text-center text-primary">Reach Us</p>
+        </h2>
+    </div>
+    <div class="container my-4">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3442.931239342276!2d76.36098282535735!3d30.352904024769728!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39102f534a87b5c5%3A0xda1d3ed337e382b3!2sThapar%20University%2C%20Prem%20Nagar%2C%20Patiala%2C%20Punjab%20147004!5e0!3m2!1sen!2sin!4v1793631908557!5m2!1sen!2sin"
+            width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <div class="bg-light">
+        <h2>
+            <p class="text-center text-primary">Meet Us</p>
+        </h2>
+    </div>
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6">
+
+
+                <div class="card border-primary h-100 w-100">
+
+                    <div class="row align-items-center h-100">
+                        <div class="col-md-4">
+                            <img src="pics/me.png" class="rounded-circle w-50 mx-auto d-block" alt="donor">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <p class="card-text text-start">
+                                <h5 style="color: #000080;">Under The Guidance Of </h5>
+                                Name:Mr.Rajesh Bansal
+                                <br>
+                                Emailid:bce@gmail.com
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-primary h-100 w-100">
+                    <div class="row align-items-center h-100">
+                        <div class="col-md-4">
+                            <img src="pics/me.png" class="rounded-circle w-50 mx-auto d-block" alt="donor">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <p class="card-text text-start">
+                                <h5 style="color: #000080;">Developed By </h5>
+
+                                Name:Er.Nishita Gupta
+                                <br>
+                                Emailid:nishtagupta477@gmail.com
+                                <br>
+                                College:Thapar University,Patiala
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class=" container-fluid mt-4">
+        <div class="row">
+            <div class="col-md-12 text-center text-white py-3" style="background-color: #00803a;">
+                2026 HopeBridge. All Rights Reserved.
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>

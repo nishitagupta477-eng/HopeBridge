@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>equipent search</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+
+    <script>
+
+        let myModule = angular.module("search-equipments", []);
+        let myController = myModule.controller("search-controller", function ($scope, $http) {
+
+            ///====================AJAX==============
+            $scope.selCity = "";
+            $scope.cityAry = [];
+            $scope.load_cities = function () {
+                let url = "/fetchcities";
+                $http.get(url).then(function (resp) {
+                    //  alert(JSON.stringify(resp.data))
+                    $scope.cityAry = resp.data;
+                }, function (err) {
+                    alert(JSON.stringify(err))
+                })
+            }
+            $scope.selCat = "";
+            $scope.catAry = [];
+
+            $scope.load_categories = function () {
+                let url = "/fetchcategories";
+                $http.get(url).then(function (resp) {
+                    // alert(JSON.stringify(resp.data))
+                    $scope.catAry = resp.data;
+                }, function (err) {
+                    alert(JSON.stringify(err))
+                })
+            }
+            $scope.JsonAry = [];
+            $scope.dofindequipments = function () {
+
+                let url = "dofindequipments?txtcity=" + $scope.selCity + "&txtcat=" + encodeURIComponent($scope.selCat);
+                $http.get(url).then(function (resp) {
+                    $scope.JsonAry = resp.data;
+                }, function (err) {
+                    alert(JSON.stringify(err));
+                })
+            }
+            $scope.show_details = function (emailid) {
+                let url = "show_details?donorDetails=" + emailid;
+                $http.get(url).then(function (resp) {
+                    $scope.Donor_details = resp.data[0];
+                }, function (err) {
+                    alert(JSON.stringify(err));
+                })
+            }
+        })
+    </script>
+</head>
+
+<body ng-app="search-equipments" ng-controller="search-controller" ng-init="load_cities();load_categories()">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <div class="container-fluid">
+                <span class="navbar-brand">
+                    <img src="pics/HopeBridge Heart and Helping Hands Logo.png" alt="logo" width="50" height="50"
+                        class="d-inline-block align-text-top">
+                    <img src="pics/Screenshot 2026-11-02 191431.png" alt="title" width="120" height="50"
+                        class="d-inline-block align-text-top">
+
+                </span>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <h3 class="text-center mb-4">Equipment Finder </h3>
+
+        <div class="row justify-content-center align-items-end g-3">
+            <div class="col-md-auto">
+                <label class="form-label fw-bold">City</label>
+                <select class="form-select" ng-model="selCity">
+                    <option value="Select">Select</option>
+                    <option ng-repeat="obj in cityAry" value="{{obj.city}}">{{obj.city}}</option>
+                </select>
+            </div>
+            <div class="col-md-auto">
+
+                <label class="form-label fw-bold">Category</label>
+                <select class="form-select" ng-model="selCat">
+                    <option value="Select">Select</option>
+                    <option ng-repeat="obj in catAry" value="{{obj.eqcategory}}">{{obj.eqcategory}}</option>
+                </select>
+            </div>
+            <div class="col-md-auto">
+                <input type="button" class="btn btn-primary" value="Find Equipments" ng-click="dofindequipments();">
+            </div>
+            <br>
+            <br>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3" ng-repeat="obj in JsonAry">
+                    <div class="card">
+                        <img ng-src="{{obj.picurl}}" class="w-50 mx-auto d-block mt-3" height="180" alt="eq-pic">
+                        <div class="card-body">
+                            <p class="card-text">
+                                Equipment Category: {{obj.eqcategory}}
+
+                            </p>
+                            <p class="card-text">
+                                City: {{obj.city}}
+
+                            </p>
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                data-bs-target="#donor-details" ng-click="show_details(obj.emailid);">
+                                Contact Donor
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div class="modal fade" id="donor-details" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Donor's Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <!-- create table DONORregistration(emailid varchar(30) primary key, name varchar(20),adhaar varchar(20),pincode int,city varchar(30),address varchar(200),contact varchar(15), fromtime varchar(10),totime varchar(10)); -->
+
+                <div class="modal-body">
+                    <p>
+                        Emailid:{{Donor_details.emailid}}
+                    </p>
+                    <p>
+                        Name:{{Donor_details.name}}
+                    </p>
+                    <p>
+                        Address:{{Donor_details.address}}
+                    </p>
+                    <p>
+                        Contact:{{Donor_details.contact}}
+                    </p>
+                    <p>
+                    <h5>Available from {{Donor_details.fromtime}} to {{Donor_details.totime}}</h5>
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

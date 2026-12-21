@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <title> needy </title>
+</head>
+<script>
+  $(document).ready(function () {
+$("#emailid").val(localStorage.getItem("activeuser")).prop("readonly",true)
+
+  })
+</script>
+<body>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6  bg-danger  offset-md-3">
+        <center>
+          Needy's details</center>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6 border border-danger offset-md-3">
+        <form action="/needy-details" method="post" enctype="multipart/form-data">
+           <div class="row">
+            <div class="col-md-5">
+              <label for="front" class="form-label">Front of adhaar card</label>
+              <input type="file" name="front" id="front" class="form-control" accept="image/*" required>
+             <img id="preview1" width="100" height="100" style="display:none; object-fit:cover;">
+
+            <label for="rear" class="form-label">Rear of adhaar card</label>
+              <input type="file" name="rear" id="rear" class="form-control" accept="image/*" required>
+             <img id="preview2" width="100" height="100" style="display:none; object-fit:cover;">
+
+             </div>
+            <div class="col-md-7">
+              <label for="emailid" class="form-label">Email</label>
+              <input type="email" class="form-control" name="emailid" id="emailid">
+              
+              <label for="needy_contact" class="form-label">Contact Number</label>
+              <input type="tel" class="form-control" name="needy_contact" id="needy_contact">
+              </div>
+              <center>
+              <div class="row">
+                <div class=" col-md-6 offset-md-3 mt-3">
+                 <button type="submit" class="btn btn bg-danger px-5">Upload Data</button>
+             </div>
+        </div>
+      </center>
+        </form>
+      </div>
+    </div>
+  </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"></script>
+</body>
+ <script>
+        let profilepic = document.getElementById("front")
+        let preview = document.getElementById("preview1");
+        profilepic.addEventListener("change", function () {
+            let file = profilepic.files[0]; 
+              if (file) {
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = "block";
+            }
+        });
+    </script>
+    <script>
+        let profilepic2 = document.getElementById("rear")
+        let preview2 = document.getElementById("preview2");
+        profilepic2.addEventListener("change", function () {
+            let file = profilepic2.files[0]; 
+              if (file) {
+                preview2.src = URL.createObjectURL(file);
+                preview2.style.display = "block";
+            }
+        });
+    </script>
+
+</html>

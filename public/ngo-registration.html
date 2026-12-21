@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+    integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <title>NGO</title>
+</head>
+<script>
+
+//  emailid varchar(60) primary key, ngoname varchar(20),ngotype varchar(20), regNo varchar(20), 
+// address varchar(50), city varchar(10),president varchar(20), contact varchar(20), proofpic varchar(500),
+// website varchar(400));
+
+  $(document).ready(function () {
+    $("#emailid").val(localStorage.getItem("activeuser")).prop("readonly",true)
+
+    $("#fetch").click(function () { //using ajax to send data to server and save it in table
+      let obj = {
+        method: "post",
+        url: "/fetch-Record-ngo",
+        data: {
+          emailngoAJAX: $("#emailid").val(),
+        }
+      }
+      $.ajax(obj).then(function (response) {
+
+        if (response == "invalid id") {
+          alert("invalid emailid");
+          return;
+        }
+$("#ngoname").val(response.ngoname);
+$("#ngotype").val(response.ngotype);
+$("#ngoRegno").val(response.regNo);
+$("#Address").val(response.address);
+$("#inputCity").val(response.city);
+$("#President").val(response.president);
+$("#contact").val(response.contact);
+$("#website").val(response.website);
+ $("#preview").prop("src",response.proofpic)
+ $("#hdn").val(response.proofpic);
+       }).fail(function (err) {
+        alert(JSON.stringify(err.responseText));
+      })
+    })
+  })
+</script>
+
+<body>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-8  bg-success  offset-md-2">
+        <center>
+          NGO's Registeration Form</center>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-8 border border-success offset-md-2">
+        <form action="/completeRegisteration" method="post" enctype="multipart/form-data">
+         <input type="hidden" name="hdn" id="hdn">
+          <div class="row">
+            <div class="col-md-10">
+              <label for="emailid" class="form-label">Email</label>
+              <input type="email" class="form-control" name="emailid" id="emailid">
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+              <input type="button" id="fetch" class="form-control btn btn-success" value="Fetch">
+            </div>
+          </div>
+
+
+          <div class="row">
+            <div class="col-md-4">
+              <label for="ngoname" class="form-label">NGO Name</label>
+              <input type="text" class="form-control" id="ngoname" name="ngoname">
+              <div class="form-field"> </div>
+            </div>
+            <div class="col-md-4">
+              <label for="ngotype" class="form-label">NGO type</label>
+              <select class="form-control" id="ngotype" name="ngotype">
+                <option value="none">Select NGO type</option>
+                <option value="Education">Education</option>
+                <option value="HealthCare">HealthCare</option>
+                <option value="Animal Welfare">Animal Welfare</option>
+                <option value="Environmental Protection">Environmental Protection</option>
+                <option value="Child welfare">Child welfare</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label for="ngoRegno" class="form-label">NGO registratio nnumber</label>
+              <input type="text" class="form-control" name="ngoRegno" id="ngoRegno">
+              <div class="form-field"></div>
+            </div>
+          </div>
+
+
+          <div class="row">
+            <div class="col-md-6">
+              <label for="Address" class="form-label">Address</label>
+              <input type="text" class="form-control" id="Address" name="Address" placeholder="1234 Main St">
+            </div>
+
+            <div class="col-md-6">
+              <label for="inputCity" class="form-label">City</label>
+              <input type="text" class="form-control" id="inputCity" name="inputCity">
+            </div>
+          </div>
+
+
+          <div class="row">
+            <div class="col-md-6">
+              <label for="President" class="form-label">President Name</label>
+              <input type="text" class="form-control" id="President" name="President">
+              <div class="form-field"> </div>
+            </div>
+            <div class="col-md-6">
+              <label for="contact" class="form-label">Contact Number</label>
+              <input type="tel" class="form-control" id="contact" name="contact">
+              <div class="form-field"> </div>
+            </div>
+          </div>
+
+
+          <div class="row">
+            <div class="col-md-6">
+              <label for="proofpic" class="form-label">Registration proof pic</label>
+              <input type="file" name="proofpic" id="proofpic" name="proofpic" class="form-control" accept="image/*">
+
+              <img id="preview" width="100" height="100" src="" alt="">
+
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Website</label>
+              <input type="url" name="website" id="website" name="website" class="form-control">
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <button type="submit" class="btn btn-success">Register</button>
+            <button type="submit" class="btn btn-success" formaction="/update_ngo">Update</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
